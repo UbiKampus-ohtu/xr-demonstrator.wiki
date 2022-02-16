@@ -3,6 +3,7 @@
 ## Table of contents
 * [Table of contents](#Table-of-contents)
   * [EventManagerin käyttö napeilla](#EventManagerin-käyttö-napeilla)
+  * [Uusien nappiprefabien lisääminen](#Uusien-nappiprefabien-lisääminen)
 
 ## EventManagerin käyttö napeilla
 
@@ -23,4 +24,6 @@ Nimeä nappien Button-komponentteihin event nameksi "debug_room_lights", ja butt
 
 Lopuksi nimeä lamppujen Light Switch-komponentteihin event nameksi "debug_room_lights", ja light-id:ksi 0 ja 1. Kun scenen laittaa pyörimään, nappi jonka button name on 0 aktivoi valon 0, nappi jonka button name on 1 aktivoi valon 1 ja nappi jonka button name on tyhjä aktivoi molemmat valot.
 
-## Uusien nappien lisääminen
+## Uusien nappiprefabien lisääminen
+
+todo
