@@ -27,7 +27,7 @@ Nimeä nappien Button-komponentteihin event nameksi "debug_room_lights", ja butt
 <p>
 Lopuksi nimeä lamppujen Light Switch-komponentteihin event nameksi "debug_room_lights", ja light-id:ksi 0 ja 1. Kun scenen laittaa pyörimään, nappi jonka button name on 0 aktivoi valon 0, nappi jonka button name on 1 aktivoi valon 1 ja nappi jonka button name on tyhjä aktivoi molemmat valot.
 
-<img align="left" height="400" src="https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/eventmanager_tutorial_lightswitch_component.jpg">
+<img align="right" height="400" src="https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/eventmanager_tutorial_lightswitch_component.jpg">
 </p>
 </div>
 
