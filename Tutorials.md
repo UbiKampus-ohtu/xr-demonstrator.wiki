@@ -7,7 +7,7 @@
 ## EventManagerin käyttö napeilla
 
 <p>
-<img align="right" src="https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/eventmanager_tutorial_layout.jpg"  height="400" />
+<img src="https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/eventmanager_tutorial_layout.jpg" />
 
 Aluksi lisää sceneen kriittiset komponentit, **World** ja **LocalPlayer**. *World* alustaa *EventManager* ja *NetworkManager* singletonit, sekä post-process pipelinen, kun taas *LocalPlayer* toimii käyttäjän rajapintana peliympäristössä.
 
