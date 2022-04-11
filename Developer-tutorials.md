@@ -1,9 +1,17 @@
-# Tutorials
+# Developer Tutorials
 
-## Table of contents
-* [Table of contents](#Table-of-contents)
-  * [EventManagerin käyttö napeilla](#EventManagerin-käyttö-napeilla)
-  * [Uusien nappiprefabien lisääminen](#Uusien-nappiprefabien-lisääminen)
+## In this section:
+  * [How to update Unity scene?](#How-to-update-Unity-scene)
+  * [How to add a new sensor?](#How-to-add-a-new-sensor)
+  * [Testing the XR demonstrator: What kind of tests exists and how to add new ones?](#Testing-the-XR-demonstrator-What-kind-of-tests-exists-and-how-to-add-new-ones)
+  * [How to use buttons in EventManager (in Finnish)](#EventManagerin-käyttö-napeilla)
+  * [How to add new button Prefabs? (in Finnish)](#Uusien-nappiprefabien-lisääminen)
+
+## How to update Unity scene?
+
+## How to add a new sensor?
+
+## Testing the XR demonstrator: What kind of tests exists and how to add new ones?
 
 ## EventManagerin käyttö napeilla
 
