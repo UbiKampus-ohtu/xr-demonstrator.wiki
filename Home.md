@@ -1,1 +1,1 @@
-Welcome to the xr-demonstrator wiki!
+Welcome to the XR-demonstrator wiki!
