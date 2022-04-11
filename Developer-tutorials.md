@@ -1,6 +1,6 @@
 # Developer Tutorials
 
-## In this section:
+## Instructions in this section
   * [How to update Unity scene?](#How-to-update-Unity-scene)
   * [How to add a new sensor?](#How-to-add-a-new-sensor)
   * [Testing the XR demonstrator: What kind of tests exists and how to add new ones?](#Testing-the-XR-demonstrator-What-kind-of-tests-exists-and-how-to-add-new-ones)
