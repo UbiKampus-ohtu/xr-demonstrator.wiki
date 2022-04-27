@@ -11,7 +11,7 @@
 ## Server
 blabalabaa
 
-## Libraries
+## Assemblies
 The code, which can be found at path Assets/Scripts, is logically separated into folders, and [assembly definitions](https://docs.unity3d.com/Manual/ScriptCompilationAssemblyDefinitionFiles.html). With assembly definitions, the project will be compiled into separate libraries. This also means, that code in an assembly can reference external code only, if it's manually added to assembly definition references. Assembly definitions reduce compilation time significantly, and promotes modularity in code.
 
 Assemblies and subassemblies:
@@ -32,6 +32,9 @@ Uncontained assemblies:
 * `Player/Misc` Placeholder menu for player & initialization code for local player
 * `Room` Custom editor code prevents assembly definition, due to circular dependency
 * `Tutorial` Example code for using EventManager
+
+### Assembly relations
+
 
 
 ## Scene structure
