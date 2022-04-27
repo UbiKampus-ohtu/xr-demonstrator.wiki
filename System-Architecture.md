@@ -84,10 +84,10 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * XRDemoLauncher
 
 ### Inputs
-* MovementActions, automatically generated class (Check MovementActions.inputactions in the same folder) that handles reading inputs
-* XRInputs, reads XRInputs
-* XRDependant, if assigned to an object, the object is destroyed if the game is not in XR mode
-* DebouncableTrigger, reads analog values and reads a holding input as a single input (press -> hold -> release -> press = 2 keypresses, instead of a billion).
+* `MovementActions`, automatically generated class (Check MovementActions.inputactions in the same folder) that handles reading inputs
+* `XRInputs`, reads XRInputs
+* `XRDependant`, if assigned to an object, the object is destroyed if the game is not in XR mode
+* `DebouncableTrigger`, reads analog values and reads a holding input as a single input (press -> hold -> release -> press = 2 keypresses, instead of a billion).
 
 ### Minigames/Nopeustesti
 * Nopeustesti
