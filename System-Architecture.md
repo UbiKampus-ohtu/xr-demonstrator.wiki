@@ -34,8 +34,7 @@ Uncontained assemblies:
 * `Tutorial` Example code for using EventManager
 
 ### Assembly relations
-
-
+![image depicting assembly relations](https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/assembly_relations.PNG)
 
 ## Scene structure
 blaalblaalb
