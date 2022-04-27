@@ -72,4 +72,38 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
     * `Idris` final room
 
 ## Classes
-blaablaa
+
+### Management
+* EventManager
+* MQTTManager
+* MQTTDataTypes
+* DecalManager
+* DecalGenerator
+
+### Inputs
+* MovementActions
+* XRInputs
+* XRDependant
+* DebouncableTrigger
+
+### Minigames/Nopeustesti
+* Nopeustesti
+* SegmentDisplay
+* SegmentDisplaySegment
+
+### Player/Hand
+* GenericHand
+* HandController
+* HandContext
+
+### Player/Movement
+* Movement
+* PlayerMovement
+* PlayerPortal
+* PlayerSettings
+* Portal
+* 
+
+
+### Effects
+* FootPrintSpawner
