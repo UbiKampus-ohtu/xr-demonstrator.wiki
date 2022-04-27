@@ -12,6 +12,7 @@ code for generating assembly relations yuml.me chart:
 [Player/Movement]->[Inputs]
 [Player/Movement]->[Unity.InputSystem]
 [Player/Movement]->[Player/Hand]
+[Player/Movement]->[Player/Interactables]
 [SensorDisplay]->[Utils]
 [SensorDisplay]->[Management]
 [Nopeustesti]->[Player/Interactables]
