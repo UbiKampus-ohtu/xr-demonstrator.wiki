@@ -74,9 +74,9 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 ## Classes
 
 ### Management
-* EventManager
-* MQTTManager
-* MQTTDataTypes
+* EventManager, message broker singleton that is used by pretty much everything in this project. Facilitates inter-object communication. check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation. 
+* MQTTManager, another message broker singleton. Listens port 9000 for messages from arxrbackend, messages are retransmitted by EventManager.
+* MQTTDataTypes, serialization classes for parsing mqttmessages
 * DecalManager
 * DecalGenerator
 
@@ -84,10 +84,10 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * XRDemoLauncher
 
 ### Inputs
-* MovementActions
-* XRInputs
-* XRDependant
-* DebouncableTrigger
+* MovementActions, automatically generated class (Check MovementActions.inputactions in the same folder) that handles reading inputs
+* XRInputs, reads XRInputs
+* XRDependant, if assigned to an object, the object is destroyed if the game is not in XR mode
+* DebouncableTrigger, reads analog values and reads a holding input as a single input (press -> hold -> release -> press = 2 keypresses, instead of a billion).
 
 ### Minigames/Nopeustesti
 * Nopeustesti
@@ -110,15 +110,15 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * Turn
 
 ### Player/Interactables
-* Button, class for facilitating button mechanics, check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation.
-* Pickup, gameobjects that have this class can be picked up with hands.
-* Portal, links to another portal, used by PlayerPortal class to facilitate portal movement.
-* WhiteBoard, has public methods for drawing to the rendertexture of it's gameobject's meshrenderer's material.
-* WhiteBoardPen, tries to find WhiteBoard component from "UI" layer at a set distance. If it finds, it uses the WhiteBoard to draw on the object
+* `Button`, class for facilitating button mechanics, check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation.
+* `Pickup`, gameobjects that have this class can be picked up with hands.
+* `Portal`, links to another portal, used by PlayerPortal class to facilitate portal movement.
+* `WhiteBoard`, has public methods for drawing to the rendertexture of it's gameobject's meshrenderer's material.
+* `WhiteBoardPen`, tries to find WhiteBoard component from "UI" layer at a set distance. If it finds, it uses the WhiteBoard to draw on the object
 
 ### Player/Misc
-* LocalPlayer
-* PlayerMenu
+* `LocalPlayerInitializer`, disables player menu if the player is not local (=network controlled player)
+* `PlayerMenu`, class for player menu
 
 ### Room
 * Room
