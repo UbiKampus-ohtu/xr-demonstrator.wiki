@@ -89,11 +89,6 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `XRDependant`, if assigned to an object, the object is destroyed if the game is not in XR mode
 * `DebouncableTrigger`, reads analog values and reads a holding input as a single input (press -> hold -> release -> press = 2 keypresses, instead of a billion).
 
-### Minigames/Nopeustesti
-* Nopeustesti
-* SegmentDisplay
-* SegmentDisplaySegment
-
 ### Player/Hand
 * GenericHand
 * HandController
@@ -131,6 +126,11 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 ### SensorDisplay
 * Tablet
 * RoomStatusIcon
+
+### Minigames/Nopeustesti
+* Nopeustesti
+* SegmentDisplay
+* SegmentDisplaySegment
 
 ### Utils
 * ChangeEmission
