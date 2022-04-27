@@ -19,6 +19,14 @@
 
 ## How to use the XR demonstrator?
 
+### Command line arguments
+
+Following CLI arguments are supported:
+* `-ip 192.168.0.1` sets the server ip for client mode
+* `-listeningServer` creates a server with a spawned local player
+* `-dedicatedServer` creates a server
+* `-batchmode -nographics` launches the program in the background, without graphics
+
 ### Using the program in desktop mode
 
 You can move around in the world using W, A, S and D keys. Using the mouse, you can look around freely. Clicking left mouse button allows you to poke with your virtual hand, which can be used to interact with objects. Pressing m opens the menu, which allows you to exit from the application. Exit the application by poking the exit button with left mouse button.
