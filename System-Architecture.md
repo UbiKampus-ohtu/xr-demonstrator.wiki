@@ -80,6 +80,9 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * DecalManager
 * DecalGenerator
 
+### World
+* XRDemoLauncher
+
 ### Inputs
 * MovementActions
 * XRInputs
@@ -101,8 +104,46 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * PlayerMovement
 * PlayerPortal
 * PlayerSettings
-* Portal
-* 
+* Teleportation
+* Tilt
+* Translate
+* Turn
+
+### Player/Interactables
+* Button, class for facilitating button mechanics, check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation.
+* Pickup, gameobjects that have this class can be picked up with hands.
+* Portal, links to another portal, used by PlayerPortal class to facilitate portal movement.
+* WhiteBoard, has public methods for drawing to the rendertexture of it's gameobject's meshrenderer's material.
+* WhiteBoardPen, tries to find WhiteBoard component from "UI" layer at a set distance. If it finds, it uses the WhiteBoard to draw on the object
+
+### Player/Misc
+* LocalPlayer
+* PlayerMenu
+
+### Room
+* Room
+* RoomLabelBillboardSpawner
+* RoomMotionSensorSpawner
+* RoomNetworkListener
+* RoomWindowLabel
+* Debug/RoomEditor
+
+### SensorDisplay
+* Tablet
+* RoomStatusIcon
+
+### Utils
+* ChangeEmission
+* CoroutineUtils
+
+### Utils/ColliderGenerator
+* Colliders
+* CollidersList
+* CreateBoxColliders
+
+### Utils/Debug
+* ConsoleToGUI
+* LightSwitch
 
 
 ### Effects
