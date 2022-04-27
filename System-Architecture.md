@@ -41,7 +41,35 @@ Uncontained assemblies:
 ![image depicting assembly relations](https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/assembly_relations.PNG)
 
 ## Scene structure
-blaalblaalb
+* `Scene`
+  * `Level prefab` Contains level geometry, colliders etc.
+  * `World prefab` Root for management singletons and game initializers
+  * `Viewport prefab` Default camera when launching the game. Replaced with player viewport when the game initializes.
+  * `Spawns` Root for player spawn locations, and network synced objects.
+  * `Level Props` Root for scene specific objects
+    * `Sections` Root for level segment prefabs. Each prefab contains all the rooms and furniture of the section.
+      * `EmployeeHall prefab`
+      * `MiddleHall prefab`
+      * `StudentsHall prefab`
+      * `NamedRooms prefab`
+      * `Narnia prefab`
+    * `Displays` Root for occupancy boards (another way to view the motion sensor icons)
+    * `BigDisplay` Root for hallway monitor, displays top-down view from the scene
+    * `lamps` Root for lamps
+  * `TopDownView` Camera for hallway monitor
+
+NamedRooms is the most dynamic of the sections, while the other sections are static. Structure of NamedRooms prefab: 
+  * `NamedRooms` Root
+    * `Kotlin` Room
+      * `RoomWindowLabel` Displays the name of the room in the window. Name changed on runtime by room script.
+      * `RoomRoofLabel` Displays the name of the room for the hallway monitor. Name changed on runtime by room script.
+      * `MotionSensor` Spawned on runtime, controlled by motion sensor messages.
+      * `UI label` Spawned on runtime.
+      * `Curtain` Spawned on runtime, controlled by room reservations. There can be more than one. Defined with RoomEditor gizmo.
+      * `Door` Spawned on runtime, controlled by room reservations. There can be more than one. Defined with RoomEditor gizmo.
+      * furniture
+    * ... rest of the rooms here
+    * `Idris` final room
 
 ## Classes
 blaablaa
