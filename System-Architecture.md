@@ -74,11 +74,11 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 ## Classes
 
 ### Management
-* EventManager, message broker singleton that is used by pretty much everything in this project. Facilitates inter-object communication. check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation. 
-* MQTTManager, another message broker singleton. Listens port 9000 for messages from arxrbackend, messages are retransmitted by EventManager.
-* MQTTDataTypes, serialization classes for parsing mqttmessages
-* DecalManager
-* DecalGenerator
+* `EventManager`, message broker singleton that is used by pretty much everything in this project. Facilitates inter-object communication. check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation. 
+* `MQTTManager`, another message broker singleton. Listens port 9000 for messages from arxrbackend, messages are retransmitted by EventManager.
+* `MQTTDataTypes`, serialization classes for parsing mqttmessages
+* `DecalManager`
+* `DecalGenerator`
 
 ### World
 * XRDemoLauncher
