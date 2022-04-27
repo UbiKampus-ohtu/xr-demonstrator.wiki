@@ -1,1 +1,22 @@
-asfafs
+code for generating assembly relations yuml.me chart:
+
+`[Mirror{bg:green}]
+[Unity.InputSystem{bg:green}]
+[Effects]->[Management]
+[Inputs]->[Unity.InputSystem]
+[Player/Hand]->[Inputs]
+[Player/Hand]->[Unity.InputSystem]
+[Player/Hand]->[Player/Interactables]
+[Player/Interactables]->[Management]
+[Player/Movement]->[Mirror]
+[Player/Movement]->[Inputs]
+[Player/Movement]->[Unity.InputSystem]
+[Player/Movement]->[Player/Hand]
+[SensorDisplay]->[Utils]
+[SensorDisplay]->[Management]
+[Nopeustesti]->[Player/Interactables]
+[Nopeustesti]->[Management]
+[Utils/Debug]->[Management]
+[ColliderGenerator]
+[World]->[Utils]
+[World]->[Mirror]`
