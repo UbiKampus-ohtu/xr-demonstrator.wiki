@@ -21,15 +21,17 @@
 
 ### Using the program in desktop mode
 
-You can move around in the world using W, A, S and D keys. Using the mouse, you can look around freely. Clickin left mouse button allows you to poke with your virtual hand, which can be used to interact with objects. Interactable objects include speed test game and drawing board. Pressing m opens the menu, which allows you to exit from the application. Exit by poking the exit button with left mouse button.
+You can move around in the world using W, A, S and D keys. Using the mouse, you can look around freely. Clicking left mouse button allows you to poke with your virtual hand, which can be used to interact with objects. Pressing m opens the menu, which allows you to exit from the application. Exit the application by poking the exit button with left mouse button.
 
 ### Using the program in VR mode
 
-You can move around in the world using [Oculus movement buttons]. With VR device, you can look around freely like you would in the real world. Pressing [menu button] opens the menu, which allows you to exit from the application. 
+You can move around in the world using [Oculus movement buttons]. With VR device, you can look around freely like you would in the real world. Clicking [VR poke button] allows you to poke with your virtual hand, which can be used to interact with objects. Pressing [menu button] opens the menu, which allows you to exit from the application. Exit the application by poking the exit button with left mouse button.
 
 <img src="https://i.imgur.com/CtGjl1d.png" alt="menuimage" width="800"/>
 
 ### Interacting with the world
+
+Interactable objects in the world include speed test game and drawing board.
 
 Speed test game is located in the break room. Start by pressing the button below the screen. Click the buttons in the order where they flash.
 
@@ -39,10 +41,11 @@ Drawing board is located next to the speed test game. Press and hold the hand po
 
 <img src="https://i.imgur.com/ixYeWFg.png" alt="drawscreen" width="800"/>
 
-Teleporter to a relaxation area ("Narnia") is located near the blue circular drapes. Walk into the teleporter circle to move to Narnia. To get out of Narnia, walk into the blue teleporter circle again. 
+Teleporter to a relaxation area ("Narnia") is located near the blue circular drapes. Walk into the teleporter circle to move to Narnia. 
 
 <img src="https://i.imgur.com/icazUvP.png" alt="narnia_entrance" width="800"/>
 
+In order to leave Narnia, walk into the blue teleporter circle again. 
 
 <img src="https://i.imgur.com/xEHWNgZ.png" alt="narnia_entrance" width="800"/>
 
