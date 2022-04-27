@@ -28,6 +28,10 @@ Assemblies and subassemblies:
 * `Utils/Debug` Debug classes
 * `World` Contains XRDemoLauncher, which initializes and starts the game
 
+External assemblies:
+* `Unity.InputSystem` Unity's new input system that is set to replace the old one someday. Using this is more futureproof than using the stock system.
+* `Mirror` [Package](https://mirror-networking.com/) responsible for networking
+
 Uncontained assemblies:
 * `Player/Misc` Placeholder menu for player & initialization code for local player
 * `Room` Custom editor code prevents assembly definition, due to circular dependency
