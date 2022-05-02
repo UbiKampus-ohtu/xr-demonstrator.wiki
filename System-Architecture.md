@@ -125,7 +125,7 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 
 ### SensorDisplay
 * `Tablet`, assigned to a Tablet prefab. Listens to **EventManager** for "room reserved" messages, changes the tablets color from grey to red based on reservation status.
-* `RoomStatusIcon`, assigned to a RoomStatusIcon prefab. Listens to **EventManager** for "room motionSensor" messages, sets icon color/light intensity to max on each trigger, which quickly degrades based on time.
+* `RoomStatusIcon`, assigned to a RoomStatusIcon prefab. Listens to **EventManager** for "room motionSensor" messages, sets icon color/light intensity to max on each trigger, which quickly degrades based on time. Uses **ChangeEmission** for degrading emission effect.
 
 ### Minigames/Nopeustesti
 * `Nopeustesti`, recreation of [Nopeustesti](http://kair.us/projects/nopeustesti/index.html) and a platform for testing Button/EventManager logic
@@ -133,13 +133,13 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `SegmentDisplaySegment`, logic for driving a single segment of a segmented display. Controls a multi-object mesh which each segment being a separate object. A dictionary determines which segments have to be active to display a number, could be used to show letters as well, but requires a lot of tedious work to do this.
 
 ### Utils
-* ChangeEmission
-* CoroutineUtils
+* `ChangeEmission`, component for a degrading emission. When triggered, it will raise the emission value of a GameObject's main material to max, then degrades it over time (the time this takes can be modified real-time).
+* `CoroutineUtils`, currently consists of WaitForFrames IEnumerator. Works like the stock WaitForSeconds (except it uses drawn frames instead of seconds for yielding) method and can be used for yielding. Currently only used in tests.
 
 ### Utils/ColliderGenerator
-* Colliders
-* CollidersList
-* CreateBoxColliders
+* `CollidersList`, struct for parsing collider json, coming from [https://github.com/UbiKampus-ohtu/blender-collider-exporter](https://github.com/UbiKampus-ohtu/blender-collider-exporter)
+* `Colliders`, substruct for parsing parts of the same json
+* `CreateBoxColliders`, parses data coming from exported [colliders list](https://github.com/UbiKampus-ohtu/blender-collider-exporter) that contains positions and sizes of bounding boxes for should-be non-passable objects. Creates box-colliders based on this data. Data exported from [building_geometry.blend](https://github.com/UbiKampus-ohtu/asset-repository/tree/main/building).
 
 ### Utils/Debug
 * `ConsoleToGUI`, a singleton for debugging. Has a static Log method that works the same way Debug.Log works. Rarely used, but useful for debugging builds
