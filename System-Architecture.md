@@ -78,7 +78,7 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `MQTTManager`, another message broker singleton. Listens port 9000 for messages from arxrbackend, messages are retransmitted by EventManager.
 * `MQTTDataTypes`, serialization classes for parsing mqttmessages
 * `DecalGenerator` creates a circular buffer of quads. Each quad maps to the same material with the UV spanning the whole quad. This can be used to spawn semi-permanent flat markings in game world. Should not be used on it's own, but through **DecalManager**
-* `DecalManager`, singleton for managing the decal generator. It's public **addDecal** method takes in a material name (expected to be found in Resources/Materials/), position and a rotation for spawning the decal quad. Initializes a single DecalGenerator for each material.
+* `DecalManager`, singleton for managing multiple decal generators. It's public static **addDecal** method takes in a material name (expected to be found in Resources/Materials/), position and a rotation for spawning the decal quad. Initializes a single DecalGenerator for each material.
 
 ### World
 * `XRDemoLauncher`, should be the first script component that the scene runs when it loads. Takes in command line arguments and initializes active NetworkManager instance, which initializes rest of the scene.
@@ -121,16 +121,16 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * RoomMotionSensorSpawner
 * RoomNetworkListener
 * RoomWindowLabel
-* Debug/RoomEditor
+* `Debug/RoomEditor`, editor code for quickly editing **Room** public parameters using inspector gizmos. Prevents Room from being it's own assembly due to circular dependency, **should be fixed**. Doesn't support undo, **should also be fixed**.
 
 ### SensorDisplay
-* Tablet
-* RoomStatusIcon
+* `Tablet`, assigned to a Tablet prefab. Listens to **EventManager** for "room reserved" messages, changes the tablets color from grey to red based on reservation status.
+* `RoomStatusIcon`, assigned to a RoomStatusIcon prefab. Listens to **EventManager** for "room motionSensor" messages, sets icon color/light intensity to max on each trigger, which quickly degrades based on time.
 
 ### Minigames/Nopeustesti
-* Nopeustesti
-* SegmentDisplay
-* SegmentDisplaySegment
+* `Nopeustesti`, recreation of [Nopeustesti](http://kair.us/projects/nopeustesti/index.html) and a platform for testing Button/EventManager logic
+* `SegmentDisplay`, logic for driving a [segmented display](https://en.wikipedia.org/wiki/Seven-segment_display)
+* `SegmentDisplaySegment`, logic for driving a single segment of a segmented display. Controls a multi-object mesh which each segment being a separate object. A dictionary determines which segments have to be active to display a number, could be used to show letters as well, but requires a lot of tedious work to do this.
 
 ### Utils
 * ChangeEmission
@@ -142,9 +142,7 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * CreateBoxColliders
 
 ### Utils/Debug
-* ConsoleToGUI
-* LightSwitch
-
+* `ConsoleToGUI`, a singleton for debugging. Has a static Log method that works the same way Debug.Log works. Rarely used, but useful for debugging builds
 
 ### Effects
-* FootPrintSpawner
+* `FootPrintSpawner`, if added to a GameObject, the GameObject will spawn footprints after every 0.5 units of movement (0.5 meters). Uses **DecalManager**
