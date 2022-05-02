@@ -81,7 +81,7 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `DecalManager`, singleton for managing the decal generator. It's public **addDecal** method takes in a material name (expected to be found in Resources/Materials/), position and a rotation for spawning the decal quad. Initializes a single DecalGenerator for each material.
 
 ### World
-* XRDemoLauncher
+* `XRDemoLauncher`, should be the first script component that the scene runs when it loads. Takes in command line arguments and initializes active NetworkManager instance, which initializes rest of the scene.
 
 ### Inputs
 * `MovementActions`, automatically generated class (Check MovementActions.inputactions in the same folder) that handles reading inputs
