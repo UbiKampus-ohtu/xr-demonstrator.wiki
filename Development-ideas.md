@@ -7,12 +7,13 @@
 
 ## Known problems/flaws in the system
 
-MQTT datan sekavuus
+  * MQTT messages coming from the sensors etc is not unified. Requires additional parsing.
+  * Currently it is possible to move in areas that one is not supposed to be able to move in.
 
 ## What did we already try, but what didn't work
 
-Ääni
-Webview
+  * Possibility of players to speak with each other. It might be possible to built it from scratch, but it would take time and not guaranteed to work. Best option would probably be to buy a some ready component to make talking possible. 
+  * Ability to show e.g. Empathic Building data in screens via Webview. Possible, but would require buying  
 
 ## Development ideas for the future
 
