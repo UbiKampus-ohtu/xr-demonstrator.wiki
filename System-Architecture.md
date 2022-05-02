@@ -77,8 +77,8 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `EventManager`, message broker singleton that is used by pretty much everything in this project. Facilitates inter-object communication. check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation. 
 * `MQTTManager`, another message broker singleton. Listens port 9000 for messages from arxrbackend, messages are retransmitted by EventManager.
 * `MQTTDataTypes`, serialization classes for parsing mqttmessages
-* `DecalManager`
-* `DecalGenerator`
+* `DecalGenerator` creates a circular buffer of quads. Each quad maps to the same material with the UV spanning the whole quad. This can be used to spawn semi-permanent flat markings in game world. Should not be used on it's own, but through **DecalManager**
+* `DecalManager`, singleton for managing the decal generator. It's public **addDecal** method takes in a material name (expected to be found in Resources/Materials/), position and a rotation for spawning the decal quad. Initializes a single DecalGenerator for each material.
 
 ### World
 * XRDemoLauncher
