@@ -9,7 +9,7 @@
 
 ## File structure
 ## Server
-blabalabaa
+Instructions related to the server can be found [here](https://github.com/UbiKampus-ohtu/arxrbackend/blob/master/documentation/architecture.md)
 
 ## Assemblies
 The code, which can be found at path Assets/Scripts, is logically separated into folders, and [assembly definitions](https://docs.unity3d.com/Manual/ScriptCompilationAssemblyDefinitionFiles.html). With assembly definitions, the project will be compiled into separate libraries. This also means, that code in an assembly can reference external code only, if it's manually added to assembly definition references. Assembly definitions reduce compilation time significantly, and promotes modularity in code.
