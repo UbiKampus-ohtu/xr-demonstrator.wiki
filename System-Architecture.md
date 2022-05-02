@@ -95,14 +95,15 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * HandContext
 
 ### Player/Movement
-* Movement
-* PlayerMovement
-* PlayerPortal
-* PlayerSettings
-* Teleportation
-* Tilt
-* Translate
-* Turn
+* `Movement`, a controller class, that moves the player using **Translate**, **Turn** and **Tilt** components.
+* `PlayerMovement`, initializes player movement (checks if the game is in XR mode, also prevents local player from controlling external players), reads user inputs, and controls movement class.
+* `Tilt`, a component for tilting a game object (rotation around x-axis). Somewhat overtly modular way of doing things, but makes managing both flatscreen and XR versions for the same player object easier.
+* `Turn`, a component for turning a game object (rotation around y-axis).
+* `Translate`, a component for moving a game object, using a [CharacterController](https://docs.unity3d.com/ScriptReference/CharacterController.html)(=physics free movement with collisions).
+* `PlayerSettings`, a class template for player settings. Inherits from [ScriptableObject](https://docs.unity3d.com/Manual/class-ScriptableObject.html)
+* `Teleportation`, a component for managing both the teleportation (moving the player far away instantly) and the teleportation handle (where it can be places etc.). Still uses CharacterController for teleportation, meaning it can't pass obstacles (intended).
+* `TeleporterHandle`, logic for controlling the TeleporterHandle prefabs animator 
+* `PlayerPortal`, a component for teleporting the player absolutely anywhere. Handles portaling logistics on player end and works in conjunction with the **Portal** class.
 
 ### Player/Interactables
 * `Button`, class for facilitating button mechanics, check [here](https://github.com/UbiKampus-ohtu/xr-demonstrator/wiki/Developer-tutorials#eventmanagerin-k%C3%A4ytt%C3%B6-napeilla) for more in-depth explanation.
