@@ -90,9 +90,9 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `DebouncableTrigger`, reads analog values and reads a holding input as a single input (press -> hold -> release -> press = 2 keypresses, instead of a billion).
 
 ### Player/Hand
-* GenericHand
-* HandController
-* HandContext
+* `GenericHand`, initializes the player hand (left or right), controls the hand animator and can be used to set hand transform.
+* `HandController`, reads player inputs, sets the hand transform (if XR) and sets the correct context in **HandContext** based on user inputs. Current hand contextes are grabbing, which grabs pickable objects and snapping, which snaps the hand to the nearest collidable surface if it's near enough.
+* `HandContext`, does the actual logistics of snapping and grabbing.
 
 ### Player/Movement
 * `Movement`, a controller class, that moves the player using **Translate**, **Turn** and **Tilt** components.
@@ -117,11 +117,11 @@ NamedRooms is the most dynamic of the sections, while the other sections are sta
 * `PlayerMenu`, class for player menu
 
 ### Room
-* Room
-* RoomLabelBillboardSpawner
-* RoomMotionSensorSpawner
-* RoomNetworkListener
-* RoomWindowLabel
+* `Room`, initializes room: spawns sensors, listens for events and controls door and curtain animators. Also handles SyncVars that synchronize server-side **EventManager** events with other clients. One of the entrypoints for adding a new room specific sensor.
+* `RoomLabelBillboardSpawner`, spawns RoomLabelBillboard prefab and initializes it. Could be refactored into a general use class.
+* `RoomMotionSensorSpawner`, spawns RoomStatusIcon prefab.
+* `RoomNetworkListener`, only run on server-side. Listens MQTTManager for events, then retransmits them to EventManager if they have an effect. One of the entrypoints for adding a new room specific sensor.
+* `RoomWindowLabel`, checks the Room GameObject for objects with the "Label" tag. For each hit, it tries to change a TextMesh component's text value to the room name. Automatically sets the window and roof labels to display the correct room name in the scene (on scene launch).
 * `Debug/RoomEditor`, editor code for quickly editing **Room** public parameters using inspector gizmos. Prevents Room from being it's own assembly due to circular dependency, **should be fixed**. Doesn't support undo, **should also be fixed**.
 
 ### SensorDisplay
