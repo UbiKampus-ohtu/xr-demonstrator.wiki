@@ -20,8 +20,7 @@ Now you can open the application by double clicking xr_demonstrator.x86_64 icon.
 
 ### Windows
 
-Download the windows release, extract it and run xr-demonstrator.exe. Windows defender might ask for a permission, allow it to enable network features.
-
+Go to the [releases page](https://github.com/UbiKampus-ohtu/xr-demonstrator/releases/tag/v0.9-alpha), and under the most recent release download Win64_flat.zip or Win64_oculus.zip depending, whether you want to install the desktop or the VR version. Once you've downloaded the archive, extract it and run XR Demonstrator executable.
 
 ## How to use the XR demonstrator?
 
