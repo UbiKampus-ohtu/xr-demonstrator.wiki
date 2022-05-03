@@ -43,12 +43,14 @@ The data is next processed in [Room](https://github.com/UbiKampus-ohtu/xr-demons
 * Send a generic EventManager event (like EventManager.trigger("octave motionSensor", "1")), which will have an effect in each client
 * Listen to the event, check [How to use buttons in EventManager (in Finnish)](#EventManagerin-käyttö-napeilla) on how to animate the scene using the EventManager
 
-## Testing the XR demonstrator: What kind of tests exists and how to add new ones?
+## Testing the XR demonstrator
 The game currently features only playmode tests, which basically mean E2E testing. Only some portions of the movement are being tested at the time of writing.
 
 As the tests run in a separate assembly, to test a feature, the feature to be tested should also be isolated into it's own assembly. As the game only tests some portions of the player movement code, the current Playmode assembly only requires Movement and Utils assemblies to run properly. Playmode tests can run in the actual game scene, but it can run in a separate test scene as well (this has to be included in build).
 
-The code should be sufficiently modularized to make testing easier. Using the movement tests as an example again, the player receives inputs using the PlayerMovement class, while the Movement class does the actual moving of the player. This means that the player inputs don't have to be mocked, and the Movement class can be controlled directly. This is also useful, when implementing bots, recordings, network players etc.
+The code should be sufficiently modularized to make testing easier. Using the movement tests as an example again, the player receives inputs using the PlayerMovement class, while the Movement class (controlled by PlayerMovement) does the actual moving of the player. This means that the player inputs don't have to be mocked, and the Movement class can be controlled directly. This is also useful when later implementing bots, recordings, network players etc.
+
+To write new tests, the tests should be placed in a separate folder in Assets/Tests. The existing Playmode folder can be used, but if the new test accesses assemblies not referenced by the Playmode assembly definition, they should be added to it. Writing all the tests to the Playmode folder might sound tempting and is doable, but do keep mind that each assembly will compile to it's own dll. This means, that when the references in the assembly definition keep piling up the larger the resulting library will be and compiling it might take a long time. This affects only tests done in standalone-mode, tests executed with Test Runner -> Run won't be affected.
 
 ## EventManagerin käyttö napeilla
 
@@ -68,7 +70,3 @@ Nimeä nappien Button-komponentteihin event nameksi "debug_room_lights", ja butt
 <p align="center"><img height="400" src="https://media.githubusercontent.com/media/UbiKampus-ohtu/xr-demonstrator/main/.docimgs/eventmanager_tutorial_lightswitch_component.jpg"></p>
 
 Lopuksi nimeä lamppujen Light Switch-komponentteihin event nameksi "debug_room_lights", ja light-id:ksi 0 ja 1. Kun scenen laittaa pyörimään, nappi jonka button name on 0 aktivoi valon 0, nappi jonka button name on 1 aktivoi valon 1 ja nappi jonka button name on tyhjä aktivoi molemmat valot.
-
-## Uusien nappiprefabien lisääminen
-
-todo
