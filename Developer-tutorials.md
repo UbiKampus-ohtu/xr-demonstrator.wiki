@@ -3,7 +3,7 @@
 ## Instructions in this section
   * [How to update Unity scene?](#How-to-update-Unity-scene)
   * [Adding a new sensor](#adding-a-new-sensor)
-  * [Testing the XR demonstrator: What kind of tests exists and how to add new ones?](#Testing-the-XR-demonstrator-What-kind-of-tests-exists-and-how-to-add-new-ones)
+  * [Testing the XR demonstrator](#Testing-the-XR-demonstrator)
   * [How to use buttons in EventManager (in Finnish)](#EventManagerin-käyttö-napeilla)
   * [How to add new button Prefabs? (in Finnish)](#Uusien-nappiprefabien-lisääminen)
 
@@ -44,6 +44,11 @@ The data is next processed in [Room](https://github.com/UbiKampus-ohtu/xr-demons
 * Listen to the event, check [How to use buttons in EventManager (in Finnish)](#EventManagerin-käyttö-napeilla) on how to animate the scene using the EventManager
 
 ## Testing the XR demonstrator: What kind of tests exists and how to add new ones?
+The game currently features only playmode tests, which basically mean E2E testing. Only some portions of the movement are being tested at the time of writing.
+
+As the tests run in a separate assembly, to test a feature, the feature to be tested should also be isolated into it's own assembly. As the game only tests some portions of the player movement code, the current Playmode assembly only requires Movement and Utils assemblies to run properly. Playmode tests can run in the actual game scene, but it can run in a separate test scene as well (this has to be included in build).
+
+The code should be sufficiently modularized to make testing easier. Using the movement tests as an example again, the player receives inputs using the PlayerMovement class, while the Movement class does the actual moving of the player. This means that the player inputs don't have to be mocked, and the Movement class can be controlled directly. This is also useful, when implementing bots, recordings, network players etc.
 
 ## EventManagerin käyttö napeilla
 
