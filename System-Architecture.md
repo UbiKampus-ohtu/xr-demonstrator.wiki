@@ -3,11 +3,36 @@
 ## Descriptions in this section
   * [File structure](#File-structure)
   * [Server](#Server)
-  * [Libraries](#Libraries)
+  * [Assemblies](#Assemblies)
   * [Scene structure](#Scene-structure)
   * [Classes](#Classes)
 
 ## File structure
+* `Assets`, the actual project
+  * `Scripts`, Codebase. For more in-depth explanation, check [Assemblies](#Assemblies)
+  * `Prefabs`, Reusable GameObject instances, divided into subfolders based on context
+    * `Furniture`
+    * `Handles`
+    * `Minigames`
+    * `Players`, Player and the prefabs it depends on
+    * `PushButtons`
+    * `RoomOccupancyDisplay`
+    * `Rooms`
+    * `Whiteboard`
+  * `Resources`, Resources that need to be accessed mid-runtime
+    * `Prefabs`, Mostly contains sensors instantiated by code
+    * `Materials`, Contains materials for decals
+  * `Models`, Contains imported models. Some model folders also have separate materials and textures here, but only if they are only used by said model
+  * `Scenes`, All the scenes used by the application
+  * `Tests`, Tests should be places here
+    * `Playmode`, Current playmode tests
+  * `Animators`, Contains animator controllers for various armatures
+  * `Materials`, General use materials. 
+  * `Mirror`, Imported Mirror dependency. Dependencies from the asset store are imported to Assets, instead of packages.
+  * `Fonts`
+  * `Sounds`
+* `Packages`, external project dependencies
+
 ## Server
 Instructions related to the server can be found [here](https://github.com/UbiKampus-ohtu/arxrbackend/blob/master/documentation/architecture.md)
 
