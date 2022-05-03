@@ -2,7 +2,7 @@
 
 ## Instructions in this section
   * [How to update Unity scene?](#How-to-update-Unity-scene)
-  * [How to add a new sensor?](#How-to-add-a-new-sensor)
+  * [Adding a new sensor](#adding-a-new-sensor)
   * [Testing the XR demonstrator: What kind of tests exists and how to add new ones?](#Testing-the-XR-demonstrator-What-kind-of-tests-exists-and-how-to-add-new-ones)
   * [How to use buttons in EventManager (in Finnish)](#EventManagerin-käyttö-napeilla)
   * [How to add new button Prefabs? (in Finnish)](#Uusien-nappiprefabien-lisääminen)
@@ -20,7 +20,28 @@ The root of the prefab should be an empty game object. An empty gameobject can b
 **Moving prefabs in the scene**
 When making changes to a prefab’s position, it should always be made to the root empty gameobject. This way the prefab’s position is always correct in the scene.
 
-## How to add a new sensor?
+## Adding a new sensor
+
+### Background
+The flow for data coming from MQTT to clients is following:
+[MQTTManager](https://github.com/UbiKampus-ohtu/xr-demonstrator/blob/main/Assets/Scripts/Managers/MQTTManager.cs) listens to port 9000 for incoming UDP packets, coming from a separate [MQTT listener](https://github.com/UbiKampus-ohtu/arxrbackend) process. The UDP packets should contain a retransmitted MQTT packet in following json format (utf-8): {topic, data}, in which **topic** contains the topic that the MQTT listener listens to, and **data** contains the actual received payload.
+
+Once MQTTManager (a static singleton message broker, that other classes can subscribe to) receives a valid packet, it parses it. If it recognizes the type of the message, it executes each callback method that subsribes to the room name listed in the **topic**. The callback will be supplied with a simplified generic object that contains relevant data for processing the event.
+
+Currently [RoomNetworkListener](https://github.com/UbiKampus-ohtu/xr-demonstrator/blob/main/Assets/Scripts/Room/RoomNetworkListener.cs)is the only class that listens to the MQTTManager. Each room has it's on instance of it, and each listener listens to just that room name. It's callback method validates the payloads supplied by the MQTTManager, and if valid, they pass the event to EventManager, which is a separate static singleton message broker.
+
+The data is next processed in [Room](https://github.com/UbiKampus-ohtu/xr-demonstrator/blob/main/Assets/Scripts/Room/Room.cs), which listens to a "server {0} eventType" style message. This type of message is only listened to when the game is in server mode. When the callback associated with the message is triggered, the method does some internal (server-side) processing and calls a special SyncHook method (inherited from Mirror) which causes the event to propagate to each client. The SyncHook method will also trigger one last EventManager event, which causes the actual effect of the event.
+
+### Actually adding a new sensor
+* Add parsing support to the message structure in MQTTManager, parseMessage method. Existing parsing structs can be found in MQTTDataTypes.
+  * Messages can also be parsed just based on topic's second handle, if the message doesn't contain any data
+* Parse the payload in RoomNetworkListener, and trigger EventManager server event
+* Listen to the new EventManager server event in Room's OnStartServer method, supply valid callback
+* Add a new SyncHook variable that should change when server event triggers
+* Add a method for changing the SyncHook (SyncHook variable only syncs, if it's changed with the method the variable was initialized with)
+* Trigger the SyncHook changing method on server event trigger
+* Send a generic EventManager event (like EventManager.trigger("octave motionSensor", "1")), which will have an effect in each client
+* Listen to the event, check [How to use buttons in EventManager (in Finnish)](#EventManagerin-käyttö-napeilla) on how to animate the scene using the EventManager
 
 ## Testing the XR demonstrator: What kind of tests exists and how to add new ones?
 
