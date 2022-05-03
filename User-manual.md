@@ -20,6 +20,7 @@ Now you can open the application by double clicking xr_demonstrator.x86_64 icon.
 
 ### Windows
 
+Download the windows release, extract it and run xr-demonstrator.exe. Windows defender might ask for a permission, allow it to enable network features.
 
 
 ## How to use the XR demonstrator?
