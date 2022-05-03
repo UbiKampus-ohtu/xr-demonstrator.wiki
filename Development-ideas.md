@@ -13,6 +13,8 @@
 ## What did we already try, but what didn't work
 
   * Possibility of players to speak with each other. It might be possible to built it from scratch, but it would take time and not guaranteed to work. Best option would probably be to buy a some ready component to make talking possible. 
+    * WebRTC seemed like a promising alternative, but it requires developing a separate signaling server to initiate p2p connections between users. It also might not be performant, once the users keep piling up
+    * Workflow for adding voice support could be: record a timeslice of incoming audio to buffer -> compress buffer with opus -> network magic -> have an audiosource playing an audioclip on loop -> decompress the incoming packet -> replace the audioclip in the audiosource
   * Ability to show e.g. Empathic Building data in screens via Webview. Possible, but would require buying  
 
 ## Development ideas for the future
