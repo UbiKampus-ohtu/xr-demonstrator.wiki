@@ -11,7 +11,7 @@
 
 ### Linux
 
-Go to the [releases page](https://github.com/UbiKampus-ohtu/xr-demonstrator/releases/tag/v0.9-alpha), and under the most recent release download Linux64.zip. Decompress the archive to a location you choose. Open folder Linux64 in your terminal. Type chmod u=rwx xr_demonstrator.x86_64 to your terminal and press enter. 
+Go to the [releases page](https://github.com/UbiKampus-ohtu/xr-demonstrator/releases/tag/v1.0), and under the most recent release download Linux64.zip. Decompress the archive to a location you choose. Open folder Linux64 in your terminal. Type chmod u=rwx xr_demonstrator.x86_64 to your terminal and press enter. 
 
 
 <img src="https://user-images.githubusercontent.com/70325495/166463517-90e7edc6-7fab-4a6a-ab18-8d7ef758cd2a.png" alt="menuimage" width="800"/>    
@@ -20,7 +20,7 @@ Now you can open the application by double clicking xr_demonstrator.x86_64 icon.
 
 ### Windows
 
-Go to the [releases page](https://github.com/UbiKampus-ohtu/xr-demonstrator/releases/tag/v0.9-alpha), and under the most recent release download Win64_flat.zip or Win64_oculus.zip depending, whether you want to install the desktop or the VR version. Once you've downloaded the archive, extract it and run XR Demonstrator executable.
+Go to the [releases page](https://github.com/UbiKampus-ohtu/xr-demonstrator/releases/tag/v1.0), and under the most recent release download Win64_flat.zip or Win64_oculus.zip depending, whether you want to install the desktop or the VR version. Once you've downloaded the archive, extract it and run XR Demonstrator executable.
 
 ## How to use the XR demonstrator?
 
